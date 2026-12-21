@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sweep the Sea — Plano de Execução em Dupla</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+    }
+    @bottom-left {
+      content: "Sweep the Sea — Plano de Execução em Dupla (Godot 4)";
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 8.5pt;
+      color: #64748B;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-right { content: none; }
+    @bottom-left { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #1E293B;
+    line-height: 1.5;
+    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  /* Cover Page */
+  .cover {
+    height: 297mm;
+    width: 210mm;
+    background: linear-gradient(155deg, #071A33 0%, #0D3B5E 48%, #136F63 100%);
+    color: #FFFFFF;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -60mm;
+    right: -40mm;
+    width: 160mm;
+    height: 160mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46, 196, 182, 0.22) 0%, rgba(46, 196, 182, 0) 70%);
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: -50mm;
+    left: -30mm;
+    width: 140mm;
+    height: 140mm;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%);
+  }
+
+  .cover-top {
+    position: relative;
+    z-index: 2;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(46, 196, 182, 0.2);
+    border: 1px solid rgba(46, 196, 182, 0.55);
+    color: #99F6E4;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .cover h1 {
+    font-size: 36pt;
+    line-height: 1.08;
+    margin: 0 0 12px 0;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #CBD5E1;
+    max-width: 145mm;
+    margin: 0 0 28px 0;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  .cover-card .label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5EEAD4;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .cover-card .value {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+
+  .cover-card .desc {
+    font-size: 8.8pt;
+    color: #CBD5E1;
+    margin-top: 3px;
+  }
+
+  .cover-toc {
+    background: rgba(7, 26, 51, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cover-toc h3 {
+    margin: 0 0 10px 0;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5EEAD4;
+  }
+
+  .toc-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 9.5pt;
+    color: #E2E8F0;
+  }
+
+  .toc-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(46, 196, 182, 0.25);
+    color: #99F6E4;
+    font-weight: 700;
+    font-size: 8.5pt;
+    flex-shrink: 0;
+  }
+
+  .cover-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.8pt;
+    color: #94A3B8;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Content Styling */
+  h2 {
+    font-size: 16pt;
+    color: #0B2545;
+    border-bottom: 2.5px solid #136F63;
+    padding-bottom: 5px;
+    margin: 18px 0 10px 0;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    page-break-after: avoid;
+  }
+
+  h2 .sec-tag {
+    color: #136F63;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  h3 {
+    font-size: 11.5pt;
+    color: #0D3B5E;
+    margin: 13px 0 6px 0;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10pt;
+    color: #136F63;
+    margin: 9px 0 4px 0;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Callouts & Cards */
+  .callout {
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+
+  .callout-teal {
+    background: #F0FDFA;
+    border-left: 4px solid #136F63;
+  }
+
+  .callout-blue {
+    background: #EFF6FF;
+    border-left: 4px solid #1D4ED8;
+  }
+
+  .callout-warn {
+    background: #FFF7ED;
+    border-left: 4px solid #EA580C;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 9.8pt;
+    margin-bottom: 4px;
+    color: #0F172A;
+  }
+
+  .module-box {
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    margin: 11px 0;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+
+  .module-header {
+    background: linear-gradient(90deg, #0B2545 0%, #134E6F 100%);
+    color: #FFFFFF;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .module-header .m-title {
+    font-weight: 700;
+    font-size: 10.8pt;
+  }
+
+  .module-header .m-meta {
+    font-size: 8.5pt;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: #E0F2FE;
+    font-weight: 600;
+  }
+
+  .module-body {
+    padding: 11px 14px;
+    background: #FFFFFF;
+  }
+
+  .dod-bar {
+    background: #ECFDF5;
+    border-top: 1px solid #A7F3D0;
+    padding: 8px 14px;
+    font-size: 9.2pt;
+    color: #065F46;
+  }
+
+  .dod-bar strong {
+    color: #047857;
+  }
+
+  /* Two-column split */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin: 8px 0;
+    break-inside: avoid;
+  }
+
+  .split-card {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #F8FAFC;
+  }
+
+  .split-card.accent-a {
+    border-top: 3.5px solid #0284C7;
+  }
+
+  .split-card.accent-b {
+    border-top: 3.5px solid #136F63;
+  }
+
+  .split-card .sc-head {
+    font-weight: 800;
+    font-size: 10pt;
+    color: #0B2545;
+    margin-bottom: 4px;
+  }
+
+  .split-card .sc-files {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.3pt;
+    background: #E2E8F0;
+    color: #0F172A;
+    padding: 3px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 7px;
+  }
+
+  /* Checklists */
+  ul.checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: 5px 0 6px 0;
+  }
+
+  ul.checklist li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 5px;
+    font-size: 9.4pt;
+  }
+
+  ul.checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid #136F63;
+    border-radius: 2.5px;
+    background: #FFFFFF;
+  }
+
+  ul.compact {
+    margin: 4px 0 6px 0;
+    padding-left: 17px;
+  }
+
+  ul.compact li {
+    margin-bottom: 4px;
+    font-size: 9.4pt;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0 12px 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  th {
+    background: #0B2545;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 700;
+    font-size: 8.8pt;
+  }
+
+  td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+
+  /* Code / Tree Blocks */
+  pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.4pt;
+    line-height: 1.45;
+    margin: 7px 0 10px 0;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.7pt;
+    background: #F1F5F9;
+    color: #0F172A;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+  }
+
+  .code-comment { color: #94A3B8; }
+  .code-hl { color: #5EEAD4; font-weight: 600; }
+
+  .pill {
+    display: inline-block;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .pill-teal { background: #CCFBF1; color: #115E59; }
+  .pill-blue { background: #DBEAFE; color: #1E40AF; }
+  .pill-orange { background: #FFEDD5; color: #9A3412; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0;
+    break-inside: avoid;
+  }
+
+  .kpi-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 9px 11px;
+    text-align: center;
+    background: #F8FAFC;
+  }
+
+  .kpi-box .num {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #136F63;
+    line-height: 1.1;
+  }
+
+  .kpi-box .lbl {
+    font-size: 8.3pt;
+    color: #475569;
+    margin-top: 3px;
+  }
+
+  .footer-note {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: #0B2545;
+    color: #E2E8F0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .footer-note strong { color: #5EEAD4; }
+  .footer-note code {
+    background: rgba(255, 255, 255, 0.14);
+    color: #99F6E4;
+    padding: 1px 5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== CAPA ==================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="badge">Guia Prático de Produção Indie · Versão Dupla</div>
+    <h1>Sweep the Sea</h1>
+    <p class="subtitle">Plano de Execução do Zero ao Primeiro Jogo Publicado — estruturado para 2 iniciantes dividindo lógica, código e cenário na <strong>Godot 4</strong>.</p>
+
+    <div class="cover-grid">
+      <div class="cover-card">
+        <div class="label">Engine &amp; Estilo</div>
+        <div class="value">Godot 4 · 3D Low-Poly</div>
+        <div class="desc">Gratuita, leve (~100 MB), sem royalties e ideal para RTX 3060 + RX 580.</div>
+      </div>
+      <div class="cover-card">
+        <div class="label">Modelo da Equipe</div>
+        <div class="value">Sistema de Módulos (50/50)</div>
+        <div class="desc">Os dois programam lógica, montam cenas e fazem rodízio semanal.</div>
+      </div>
+      <div class="cover-card">
+        <div class="label">Primeiro Marco (Mês 1)</div>
+        <div class="value">Protótipo Jogável + Teste Real</div>
+        <div class="desc">Robô nadando, coletando lixo, vendendo, 1 upgrade e água clareando.</div>
+      </div>
+      <div class="cover-card">
+        <div class="label">Escopo Inteligente (v1.0)</div>
+        <div class="value">100% Single-Player primeiro</div>
+        <div class="desc">Validar diversão em 1 área (Vertical Slice) antes de expandir ou fazer co-op.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-toc">
+    <h3>O que você encontra neste plano</h3>
+    <ul class="toc-list">
+      <li><span class="toc-num">1</span> Decisões técnicas e ajustes de escopo</li>
+      <li><span class="toc-num">2</span> Divisão em Módulos &amp; Regras de Git</li>
+      <li><span class="toc-num">3</span> Semana 1 passo a passo (Módulos 1, 2 e 3)</li>
+      <li><span class="toc-num">4</span> Semanas 2, 3 e 4 — Rodízio e 1º Playtest</li>
+      <li><span class="toc-num">5</span> Roadmap completo até a Steam (4 Fases)</li>
+      <li><span class="toc-num">6</span> Gestão de riscos, cortes e assets gratuitos</li>
+    </ul>
+  </div>
+
+  <div class="cover-footer">
+    <span>Projeto: <strong>sweep-the-sea</strong></span>
+    <span>Dezembro de 2026 · Documento de Execução v1.0</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 2: ESTRATÉGIA E ENGINE ==================== -->
+<h2><span class="sec-tag">01.</span> Estratégia, Engine e Ajustes para 2 Iniciantes</h2>
+
+<p>O conceito de <strong>Sweep the Sea</strong> — pilotar um robô subaquático para limpar lixo, vender no compactador, comprar upgrades, ver o oceano clarear com a vida marinha voltando e descobrir um mistério por trás da empresa — tem forte apelo na Steam (na linha de <em>Loddlenaut</em> e <em>PowerWash Simulator</em>).</p>
+
+<p>Como este é o <strong>primeiro jogo da vida de vocês dois</strong>, o segredo para o projeto não morrer no 2º mês é ajustar o plano original em três pontos críticos:</p>
+
+<div class="callout callout-warn">
+  <div class="callout-title">3 Regras de Sobrevivência antes de escrever 1 linha de código</div>
+  <ul class="compact">
+    <li><strong>Cortar o Multiplayer (Co-op) da versão 1.0:</strong> Colocar co-op no fim de um jogo 3D com física costuma obrigar a reescrever mais da metade do código. Lancem um jogo solo redondo; se fizer sucesso, o co-op entra como atualização gratuita.</li>
+    <li><strong>Fazer 1 "Fatia Jogável" (Vertical Slice) antes de 5 camadas:</strong> Em vez de planejar 5 horas de jogo logo de cara, construam <strong>10 minutos muito divertidos</strong> em uma única área. Só expandam depois que amigos jogarem e gostarem.</li>
+    <li><strong>Cubos antes de arte bonita (Greyboxing):</strong> Nas primeiras 3 semanas, o robô e o lixo serão cubos e esferas. Se limpar e vender já for gostoso com cubos, ficará incrível com modelos 3D e áudio depois.</li>
+  </ul>
+</div>
+
+<h3>Por que Godot 4 (e não Unreal Engine 5) para vocês?</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Critério</th>
+      <th style="width: 39%;">Godot 4 (Escolhida)</th>
+      <th style="width: 39%;">Unreal Engine 5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Hardware de vocês<br>(RTX 3060 + RX 580)</strong></td>
+      <td>Roda com sobra nos dois PCs; abre em ~2 segundos e permite deixar o Blender aberto junto sem engasgar.</td>
+      <td>A RTX 3060 aguenta, mas a RX 580 sofre com compilação de shaders, memória de vídeo e travamentos no editor.</td>
+    </tr>
+    <tr>
+      <td><strong>Curva sem saber programar</strong></td>
+      <td><strong>GDScript</strong> é texto simples (estilo Python): muito fácil de criar, entender e corrigir com ajuda de IA.</td>
+      <td>Usa <strong>Blueprints</strong> (blocos visuais), que ainda exigem lógica e não permitem copiar/colar código da IA com facilidade.</td>
+    </tr>
+    <tr>
+      <td><strong>Visual Low-Poly</strong></td>
+      <td>Excelente para cores fortes, névoa subaquática estilizada e builds leves para qualquer PC na Steam.</td>
+      <td>Brilha em gráficos fotorrealistas (Lumen/Nanite), o que gera peso desnecessário para um jogo low-poly.</td>
+    </tr>
+    <tr>
+      <td><strong>Custo</strong></td>
+      <td>100% gratuita e código aberto, <strong>zero royalties</strong> para sempre.</td>
+      <td>Gratuita até US$ 1 milhão de faturamento (depois 5% de royalties).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Como funciona o Sistema de Módulos (os dois botam a mão na massa)</h3>
+<p>Em vez de dividir em "1 faz arte e 1 faz código", vocês dividem por <strong>módulos completos</strong>. Em cada semana, cada pessoa é dona de uma mecânica (monta a cena na Godot + escreve o script em GDScript + testa). No fim da semana, vocês fazem um <strong>review cruzado de 15 minutos</strong> explicando o próprio código ao parceiro — assim ambos aprendem programação, cena e design na prática. Na semana seguinte, <strong>invertem os focos</strong>.</p>
+
+<div class="kpi-row">
+  <div class="kpi-box">
+    <div class="num">2× / sem</div>
+    <div class="lbl">1 call rápida (30 min) na semana<br>+ 1 bloco juntos (2–3h) no fim de semana</div>
+  </div>
+  <div class="kpi-box">
+    <div class="num">1 dev / cena</div>
+    <div class="lbl">Regra absoluta: nunca editar o mesmo<br>arquivo <code>.tscn</code> ao mesmo tempo</div>
+  </div>
+  <div class="kpi-box">
+    <div class="num">15 min</div>
+    <div class="lbl">Review cruzado todo domingo para os<br>dois dominarem 100% da lógica</div>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 3: ESTRUTURA & GIT ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-tag">02.</span> Estrutura de Pastas e Regras de Git em Dupla</h2>
+
+<p>Organizar as pastas desde o Dia 1 evita bagunça e impede que um sobrescreva o trabalho do outro. Cada mecânica mora na sua própria cena e no seu próprio script:</p>
+
+<pre><code>sweep-the-sea/
+├── <span class="code-hl">scenes/</span>                    <span class="code-comment"># Arquivos .tscn (montagem visual e nós)</span>
+│   ├── main.tscn              <span class="code-comment"># Cena principal (só 1 pessoa edita por vez!)</span>
+│   ├── robot.tscn             <span class="code-comment"># Robô jogável + câmera + luz</span>
+│   ├── trash_item.tscn        <span class="code-comment"># Prefab de lixo coletável</span>
+│   ├── platform.tscn          <span class="code-comment"># Plataforma base + compactador (Semana 2)</span>
+│   └── hud.tscn               <span class="code-comment"># Interface na tela (contador, bateria, loja)</span>
+├── <span class="code-hl">scripts/</span>                   <span class="code-comment"># Arquivos .gd (lógica em GDScript)</span>
+│   ├── robot_controller.gd    <span class="code-comment"># Movimento 3D na água e inércia</span>
+│   ├── trash_item.gd          <span class="code-comment"># Detecção de coleta e sinal</span>
+│   ├── hud.gd                 <span class="code-comment"># Atualização do placar e avisos</span>
+│   ├── compactor.gd           <span class="code-comment"># Entrega de lixo e ganho de moedas (Semana 2)</span>
+│   └── upgrades.gd            <span class="code-comment"># Melhorias de rede, velocidade e bateria (Semana 2)</span>
+├── <span class="code-hl">data/</span>                      <span class="code-comment"># Tabelas JSON (upgrades.json, emails.json)</span>
+├── <span class="code-hl">shaders/</span>                   <span class="code-comment"># Efeitos visuais futuros (óleo, água)</span>
+├── <span class="code-hl">assets/</span>                    <span class="code-comment"># Modelos 3D (.glb), texturas, sons e músicas</span>
+├── project.godot              <span class="code-comment"># Arquivo de configuração da Godot</span>
+└── .gitignore                 <span class="code-comment"># Ignora pasta temporária .godot/</span></code></pre>
+
+<h3>As 5 Regras de Ouro do GitHub Desktop (Zero Dor de Cabeça)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 6%;">#</th>
+      <th style="width: 28%;">Regra</th>
+      <th style="width: 66%;">Como aplicar no dia a dia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td><strong>Pull antes de abrir</strong></td>
+      <td>Antes de abrir a Godot, abra o GitHub Desktop e clique em <strong>Fetch origin → Pull origin</strong>. Sempre comece com a versão mais nova do seu amigo.</td>
+    </tr>
+    <tr>
+      <td><strong>2</strong></td>
+      <td><strong>Commit ao fechar</strong></td>
+      <td>Terminou uma tarefa pequena? Salve tudo na Godot (<code>Ctrl+S</code>), escreva um resumo claro (ex.: <em>"Adiciona movimento vertical do robô"</em>), clique em <strong>Commit</strong> e depois em <strong>Push origin</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>3</strong></td>
+      <td><strong>Cada cena tem 1 dono</strong></td>
+      <td>Cenas da Godot (<code>.tscn</code>) dão conflito difícil se dois mexerem juntas. Sempre avisem no Discord/WhatsApp: <em>"Vou mexer na main.tscn agora, te aviso quando der Push"</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>4</strong></td>
+      <td><strong>Ignorar pasta <code>.godot/</code></strong></td>
+      <td>Ao criar o repositório no GitHub, escolham o template de <code>.gitignore</code> chamado <strong>Godot</strong>. Isso impede que arquivos de cache locais quebrem o PC do outro.</td>
+    </tr>
+    <tr>
+      <td><strong>5</strong></td>
+      <td><strong>Commits pequenos</strong></td>
+      <td>Não acumulem 3 dias de trabalho sem enviar. Enviar 1 ou 2 vezes por sessão garante que vocês nunca percam horas de trabalho.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-teal">
+  <div class="callout-title">Dica de organização visual: Quadro de Tarefas simples</div>
+  <p style="margin-bottom:0;">Criem um quadro gratuito no <strong>Trello</strong> ou <strong>Notion</strong> com apenas 4 colunas: <strong>Backlog</strong> (ideias futuras) → <strong>Semana Atual</strong> → <strong>Fazendo (com o nome de quem pegou)</strong> → <strong>Testado no PC dos dois</strong>. Um card só vai para a última coluna quando o parceiro puxou do GitHub e rodou sem erro.</p>
+</div>
+
+<!-- ==================== PÁGINA 4: SEMANA 1 DETALHADA ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-tag">03.</span> Semana 1 Detalhada — Do Zero ao 1º Protótipo Jogável</h2>
+
+<p>O objetivo da primeira semana <strong>não é fazer o jogo bonito</strong>, e sim nivelar a ferramenta, dominar o Git em dupla e terminar o domingo com um cubo nadando em 3D e coletando 10 esferas com placar na tela.</p>
+
+<!-- MÓDULO 1 -->
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Módulo 1 · Setup, Ferramentas e Git Funcionando</span>
+    <span class="m-meta">Dias 1–2 · Juntos em call</span>
+  </div>
+  <div class="module-body">
+    <ul class="checklist">
+      <li><strong>Instalar a Godot 4 (Standard):</strong> baixar em <code>godotengine.org</code> (não precisa da versão .NET/C#; usem a Standard para GDScript). Conferir se os dois estão exatamente na <strong>mesma versão</strong> (ex.: 4.3 ou 4.4).</li>
+      <li><strong>Instalar o GitHub Desktop:</strong> baixar em <code>desktop.github.com</code> e logar com a conta do GitHub de cada um.</li>
+      <li><strong>Criar o repositório:</strong> um dos dois cria o repositório privado <code>sweep-the-sea</code> no GitHub com <code>.gitignore = Godot</code>, adiciona o parceiro em <em>Settings → Collaborators</em> e clona no PC.</li>
+      <li><strong>Inicializar projeto Godot:</strong> criar o projeto dentro da pasta clonada usando o renderizador <strong>Forward+</strong> (ambas as GPUs suportam com folga) e criar as pastas <code>scenes/</code>, <code>scripts/</code> e <code>assets/</code>.</li>
+      <li><strong>Teste de fogo do Git:</strong> Dev 1 cria uma cena de teste vazia e faz <em>Commit + Push</em>. Dev 2 faz <em>Pull</em>, abre o projeto, confirma que apareceu, adiciona um arquivo <code>LEIAME.txt</code> e faz <em>Push</em> de volta.</li>
+      <li><strong>Aquecimento guiado (1h30):</strong> fazer juntos a primeira metade do tutorial oficial da Godot <em>"Your first 3D game"</em> (foco em entender: o que é um <strong>Node</strong>, o que é uma <strong>Scene</strong>, o <strong>Inspector</strong> e <strong>Signals</strong>).</li>
+    </ul>
+  </div>
+  <div class="dod-bar">
+    <strong>Pronto quando:</strong> Os dois conseguem abrir o mesmo projeto <code>sweep-the-sea</code> na Godot 4, editar arquivos e sincronizar pelo GitHub Desktop sem erros.
+  </div>
+</div>
+
+<h3>Mini-Glossário da Godot 4 (Os 4 conceitos que destravam tudo)</h3>
+<p style="font-size: 9.3pt;">Antes de partir para o Módulo 2, garantam que vocês dois entenderam essas 4 peças básicas durante o tutorial:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Conceito</th>
+      <th style="width: 44%;">O que é na prática</th>
+      <th style="width: 38%;">Exemplo no Sweep the Sea</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Node (Nó)</strong></td>
+      <td>É a menor "peça de Lego" da Godot. Cada nó tem uma única função (câmera, luz, modelo 3D, colisão, texto).</td>
+      <td><code>Camera3D</code> (olhos), <code>MeshInstance3D</code> (visual do cubo), <code>Area3D</code> (sensor de toque).</td>
+    </tr>
+    <tr>
+      <td><strong>Scene (Cena)</strong></td>
+      <td>Um conjunto organizado de nós salvo como arquivo <code>.tscn</code> que pode ser reutilizado várias vezes.</td>
+      <td><code>trash_item.tscn</code> é 1 lixo; depois vocês colocam 20 cópias dele dentro de <code>main.tscn</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Inspector</strong></td>
+      <td>Painel da direita onde vocês ajustam posição, cor, tamanho e variáveis do script sem mexer em código.</td>
+      <td>Mudar a variável <code>velocidade_nado</code> de <code>5.0</code> para <code>7.5</code> enquanto testam o robô.</td>
+    </tr>
+    <tr>
+      <td><strong>Signal (Sinal)</strong></td>
+      <td>Um "aviso" que um nó dispara quando algo acontece, sem precisar saber quem está ouvindo.</td>
+      <td>O lixo dispara <code>collected</code> quando o robô encosta → a <code>main</code> ouve e soma <code>+1</code> na HUD.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- MÓDULO 2 -->
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Módulo 2 · Movimento + Coleta em Paralelo</span>
+    <span class="m-meta">Dias 3–5 · Trabalho paralelo</span>
+  </div>
+  <div class="module-body">
+    <p style="font-size: 9.2pt; margin-bottom: 8px;">Os dois blocos abaixo são <strong>100% intercambiáveis</strong> — decidam na call quem pega o Bloco A e quem pega o Bloco B nesta semana (na Semana 2 vocês invertem):</p>
+    <div class="two-col">
+      <div class="split-card accent-a">
+        <div class="sc-head">Bloco A — Robô e Nado 3D</div>
+        <div class="sc-files">scenes/robot.tscn · scripts/robot_controller.gd</div>
+        <ul class="checklist">
+          <li>Criar cena raiz <code>CharacterBody3D</code> chamada <code>Robot</code>.</li>
+          <li>Adicionar filhos: <code>MeshInstance3D</code> (um <code>BoxMesh</code> amarelo/laranja), <code>CollisionShape3D</code> (<code>BoxShape3D</code>) e <code>Camera3D</code> posicionada atrás e levemente acima.</li>
+          <li>Configurar teclas em <em>Project → Input Map</em>: <code>move_forward</code> (W), <code>move_back</code> (S), <code>move_left</code> (A), <code>move_right</code> (D), <code>swim_up</code> (Espaço), <code>swim_down</code> (Ctrl).</li>
+          <li>Escrever <code>robot_controller.gd</code> usando <code>lerp()</code> na velocidade para dar sensação suave de deslizar na água (inércia leve).</li>
+          <li>Testar rodando só a cena do robô (<code>F6</code>) e ajustar velocidade até ficar gostoso de controlar.</li>
+        </ul>
+      </div>
+      <div class="split-card accent-b">
+        <div class="sc-head">Bloco B — Lixo, Coleta e Placar</div>
+        <div class="sc-files">trash_item.tscn/.gd · hud.tscn/.gd</div>
+        <ul class="checklist">
+          <li>Criar cena raiz <code>Area3D</code> chamada <code>TrashItem</code>.</li>
+          <li>Adicionar filhos: <code>MeshInstance3D</code> (<code>SphereMesh</code> colorida) e <code>CollisionShape3D</code> (<code>SphereShape3D</code>).</li>
+          <li>No <code>trash_item.gd</code>, conectar o sinal <code>body_entered</code>: quando o corpo que encostou for do grupo <code>"player"</code>, emitir sinal <code>collected</code> e apagar o objeto (<code>queue_free()</code>).</li>
+          <li>Criar cena <code>hud.tscn</code> com raiz <code>CanvasLayer</code> e um filho <code>Label</code> no canto superior esquerdo mostrando <code>Lixo: 0 / 10</code>.</li>
+          <li>No <code>hud.gd</code>, criar função <code>atualizar_placar(atual, total)</code> que muda o texto dinamicamente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="dod-bar">
+    <strong>Pronto quando:</strong> Cada um rodou sua própria cena (<code>F6</code>) sem erros vermelhos no console e enviou os arquivos pelo GitHub Desktop.
+  </div>
+</div>
+
+<!-- MÓDULO 3 -->
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Módulo 3 · Integração na Cena Principal e Review Cruzado</span>
+    <span class="m-meta">Dias 6–7 · Juntos em call</span>
+  </div>
+  <div class="module-body">
+    <ul class="checklist">
+      <li>Um dos dois compartilha a tela no Discord e cria <code>scenes/main.tscn</code> (raiz <code>Node3D</code>).</li>
+      <li>Adicionar um <code>DirectionalLight3D</code> (sol), um <code>WorldEnvironment</code> (luz ambiente azulada) e um chão simples (<code>StaticBody3D</code> + <code>PlaneMesh</code> azul escuro de 40×40m).</li>
+      <li>Instanciar (arrastar) <code>robot.tscn</code> (colocar o robô no grupo <code>"player"</code>), instanciar <code>hud.tscn</code> e espalhar <strong>10 cópias</strong> de <code>trash_item.tscn</code> em alturas diferentes.</li>
+      <li>Criar um pequeno <code>scripts/main.gd</code> que conta os lixos coletados e chama <code>hud.atualizar_placar()</code> a cada esfera pega.</li>
+      <li><strong>Review Cruzado (15 min obrigatórios):</strong> quem fez o Bloco A explica o <code>robot_controller.gd</code> linha por linha; quem fez o Bloco B explica sinais, <code>Area3D</code> e <code>hud.gd</code>.</li>
+      <li><strong>Registro do marco:</strong> gravar um clipe de 15 segundos do cubo coletando as 10 esferas — é o primeiro registro histórico do projeto!</li>
+    </ul>
+  </div>
+  <div class="dod-bar">
+    <strong>Meta da Semana 1 Concluída:</strong> Os dois dão <code>Pull</code>, apertam <code>F5</code>, pilotam o cubo em 3D, coletam as 10 esferas e veem o placar fechar em <strong>10 / 10</strong>.
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 5: SEMANAS 2 A 4 ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-tag">04.</span> Semanas 2, 3 e 4 — Fechando o Primeiro Mês (Rodízio)</h2>
+
+<p>Depois que o protótipo da Semana 1 funcionar, vocês entram no ritmo de <strong>rodízio semanal</strong> para construir o coração do <em>Sweep the Sea</em> em 30 dias — sempre terminando o domingo com algo jogável.</p>
+
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Semana 2 · O Loop Principal (Coletar → Entregar → Upgrade)</span>
+    <span class="m-meta">Rodízio #1 · Papéis invertidos</span>
+  </div>
+  <div class="module-body">
+    <div class="two-col">
+      <div class="split-card accent-a">
+        <div class="sc-head">Quem fez Coleta/HUD assume:</div>
+        <ul class="checklist">
+          <li>Criar <code>scenes/platform.tscn</code> (uma plataforma flutuante na superfície com uma zona marcada do <strong>Compactador</strong>).</li>
+          <li>Implementar <code>scripts/compactor.gd</code>: quando o robô encosta trazendo lixo, esvazia a carga e converte em moedas/créditos.</li>
+          <li>Adicionar um botão simples de <strong>1º Upgrade</strong> (ex.: gastar 10 créditos para dobrar a capacidade da mochila ou aumentar velocidade).</li>
+        </ul>
+      </div>
+      <div class="split-card accent-b">
+        <div class="sc-head">Quem fez o Robô assume:</div>
+        <ul class="checklist">
+          <li>Adicionar <strong>limite de carga</strong> no robô (ex.: cabe no máximo 5 lixos por viagem; se encher, não coleta mais até descarregar).</li>
+          <li>Melhorar o controle: rotação suave do cubo na direção em que está nadando + tecla de "turbo/impulso".</li>
+          <li>Atualizar a HUD para mostrar <code>Carga: 3/5</code> e <code>Créditos: 20</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="dod-bar">
+    <strong>Meta da Semana 2:</strong> Dá para jogar por 3–5 minutos em ciclo completo (mergulhar → encher a rede → voltar à plataforma → vender → comprar upgrade → limpar mais rápido).
+  </div>
+</div>
+
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Semana 3 · Sensação de Oceano e Limite de Mergulho</span>
+    <span class="m-meta">Rodízio #2 · Atmosfera + Tensão leve</span>
+  </div>
+  <div class="module-body">
+    <div class="two-col">
+      <div class="split-card accent-a">
+        <div class="sc-head">Módulo A — Água que Clareia + Visual Low-Poly</div>
+        <ul class="checklist">
+          <li>Ativar a <strong>névoa nativa</strong> do <code>WorldEnvironment</code> (<em>Fog</em> azul-esverdeado turvo no início).</li>
+          <li>Criar <code>scripts/cleanliness.gd</code>: conforme o <code>%</code> de lixo coletado sobe de 0% a 100%, a névoa vai recuando e a água fica azul-turquesa cristalina.</li>
+          <li>Substituir os cubos de lixo e cenário por modelos 3D gratuitos low-poly (<strong>Kenney</strong> / <strong>Quaternius</strong>).</li>
+        </ul>
+      </div>
+      <div class="split-card accent-b">
+        <div class="sc-head">Módulo B — Bateria e Retorno à Base</div>
+        <ul class="checklist">
+          <li>Criar <code>scripts/dive_limits.gd</code>: barra de <strong>Bateria</strong> que cai aos poucos debaixo d'água e recarrega automaticamente ao voltar para a plataforma.</li>
+          <li>Quando a bateria baixa de 20%, piscar alerta suave na HUD (tensão leve que dá ritmo ao mergulho).</li>
+          <li>Se zerar a bateria, o robô volta à plataforma (ou perde a carga atual da viagem).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="dod-bar">
+    <strong>Meta da Semana 3:</strong> O jogo já tem "cara de Sweep the Sea": cada mergulho tem começo, tensão leve da bateria, volta à plataforma e recompensa visual da água ficando limpa.
+  </div>
+</div>
+
+<div class="module-box">
+  <div class="module-header">
+    <span class="m-title">Semana 4 · Áudio, Polimento Mini e Porta de Decisão</span>
+    <span class="m-meta">Validação real com jogadores</span>
+  </div>
+  <div class="module-body">
+    <ul class="checklist">
+      <li><strong>Áudio essencial (grátis):</strong> colocar 4 sons no projeto (ambiente subaquático suave, som satisfatório de coleta, som do compactador/moedas e som de upgrade comprado).</li>
+      <li><strong>Exportar o jogo:</strong> gerar o primeiro <code>.exe</code> do Windows pela Godot e testar fora do editor nos dois PCs.</li>
+      <li><strong>Mini-Playtest externo:</strong> enviar para <strong>3 a 5 amigos</strong> jogarem sem vocês explicarem nada antes — só observar onde travam e o que acham divertido.</li>
+      <li><strong>Vídeo de 30 segundos (superpoder de edição!):</strong> montar um antes/depois mostrando a água suja virando limpa — serve como termômetro de interesse nas redes.</li>
+    </ul>
+  </div>
+  <div class="dod-bar">
+    <strong>Porta de Decisão do Mês 1:</strong> Se os amigos se divertiram com esses 5 minutos e vocês curtiram o processo em dupla, o projeto está <strong>validado</strong> para seguir para o Vertical Slice! Se algo pareceu chato, ajustem aqui antes de criar mais mapa.
+  </div>
+</div>
+
+<h3>Mini-Escopo Travado do Mês 1 (O que ENTRA vs. O que FICA DE FORA)</h3>
+<p style="font-size: 9.2pt;">Para evitar que ideias novas travem o protótipo, usem esta tabela como "contrato" nos primeiros 30 dias:</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 50%;">ENTRA no Mês 1 (Essencial)</th>
+      <th style="width: 50%;">FICA PARA DEPOIS (Backlog)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1 área subaquática pequena (40×40m) com 1 plataforma</td>
+      <td>5 camadas profundas, chefes de limpeza e atalhos secretos</td>
+    </tr>
+    <tr>
+      <td>1 robô controlável com inércia suave + limite de carga</td>
+      <td>Automação (drones, esteiras, boia-barreira) e aquário</td>
+    </tr>
+    <tr>
+      <td>Compactador + créditos + 1 ou 2 upgrades simples</td>
+      <td>Árvore completa de upgrades, Save/Load e e-mails da história</td>
+    </tr>
+    <tr>
+      <td>Névoa nativa clareando + barra de bateria + 4 sons grátis</td>
+      <td>Shaders complexos de óleo, peixes com IA e Multiplayer Co-op</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-teal">
+  <div class="callout-title">Roteiro do Playtest da Semana 4 — 5 perguntas para fazer aos seus amigos</div>
+  <ul class="compact" style="margin-bottom:0;">
+    <li><strong>1.</strong> "Você entendeu o que fazer nos primeiros 30 segundos sem eu explicar?"</li>
+    <li><strong>2.</strong> "Pilotar o robô debaixo d'água pareceu gostoso ou duro/confuso?"</li>
+    <li><strong>3.</strong> "Deu satisfação ver o lixo sumir e a água ir ficando mais limpa?"</li>
+    <li><strong>4.</strong> "Em algum momento você ficou entediado ou sem saber para onde ir?"</li>
+    <li><strong>5.</strong> "Se esse jogo tivesse mais áreas e upgrades, você jogaria de novo?"</li>
+  </ul>
+</div>
+
+<!-- ==================== PÁGINA 6: ROADMAP E RISCOS ==================== -->
+<div class="page-break"></div>
+<h2><span class="sec-tag">05.</span> Roadmap Completo até a Steam (Visão Enxuta)</h2>
+
+<p>Apenas <strong>depois</strong> de passar pela Porta de Decisão do Mês 1 vocês avançam para as macro-fases de produção. A estimativa abaixo assume ritmo sustentável de meio período (~6 a 10h por semana por pessoa):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Macro-Fase</th>
+      <th style="width: 14%;">Prazo Est.</th>
+      <th style="width: 45%;">O que entra na prática</th>
+      <th style="width: 26%;">Marco de Entrega</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Fase 1<br>Protótipo</strong></td>
+      <td><span class="pill pill-teal">Mês 1</span></td>
+      <td>Setup + Git, nado 3D, coleta, compactador, 1 upgrade, bateria simples, névoa clareando e 4 sons.</td>
+      <td>Build <code>.exe</code> testada por 3–5 amigos (5 min jogáveis).</td>
+    </tr>
+    <tr>
+      <td><strong>Fase 2<br>Vertical Slice</strong></td>
+      <td><span class="pill pill-blue">Meses 2–3</span></td>
+      <td><strong>1 única camada do oceano 100% completa</strong>: 5–8 upgrades (lendo de <code>upgrades.json</code>), mecânica de perda do robô (carcaça vira lixo), 2 tipos de peixes voltando quando a água limpa, trilha sonora e menu inicial.</td>
+      <td><strong>Mini-Demo pública grátis no itch.io</strong> + primeiras reações de estranhos.</td>
+    </tr>
+    <tr>
+      <td><strong>Fase 3<br>Conteúdo &amp; História</strong></td>
+      <td><span class="pill pill-blue">Meses 4–6</span></td>
+      <td>Expandir para <strong>2 ou 3 camadas</strong> bem distintas (raso, recife/talude, abismo com luz/frio), um "grande alvo de limpeza" por camada, sistema de <strong>Save/Load</strong>, e-mails da empresa com o mistério e cena final.</td>
+      <td>Jogo jogável do início ao fim (2 a 4 horas) + <strong>Página "Em Breve" na Steam</strong> para acumular wishlists.</td>
+    </tr>
+    <tr>
+      <td><strong>Fase 4<br>Polimento &amp; Lançamento</strong></td>
+      <td><span class="pill pill-orange">Meses 7–8</span></td>
+      <td>Refino visual (modelos finais, partículas, shader de óleo), balanceamento de upgrades, tela de opções/acessibilidade, correção de bugs, <strong>Trailer Oficial</strong> (editado por você!), Demo no Steam Next Fest e lançamento.</td>
+      <td><strong>Sweep the Sea publicado na Steam</strong> (Single-Player v1.0).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Gestão de Riscos e Cortes Seguros de Escopo</h3>
+<p>Se algum desses sinais de alerta aparecer no meio do caminho, apliquem o corte imediatamente — um jogo menor <strong>lançado</strong> vale 100× mais que um jogo gigante abandonado:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 23%;">Risco</th>
+      <th style="width: 31%;">Sinal de Alerta</th>
+      <th style="width: 46%;">Corte Seguro (Plano B)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Escopo do mapa explodir</strong></td>
+      <td>Passaram de 6 semanas montando cenários e ainda faltam camadas.</td>
+      <td>Fechar o jogo em <strong>3 camadas bem caprichadas</strong> (Superfície, Fundo Médio e Abismo) em vez de 5.</td>
+    </tr>
+    <tr>
+      <td><strong>Queda de FPS com muito lixo</strong></td>
+      <td>Mais de 100 objetos com física derrubando o framerate na RX 580.</td>
+      <td>Usar física real (<code>RigidBody3D</code>) só nos lixos próximos ao robô; lixo distante fica estático/leve ou agrupado.</td>
+    </tr>
+    <tr>
+      <td><strong>Shaders complexos travarem vocês</strong></td>
+      <td>Mais de 1 semana brigando com código de shader de óleo/lodo.</td>
+      <td>Substituir por manchas em malhas simples que encolhem/desaparecem com partículas quando o robô passa.</td>
+    </tr>
+    <tr>
+      <td><strong>Gastar dinheiro cedo demais</strong></td>
+      <td>Vontade de comprar pacotes caros de 3D/música antes do Mês 4.</td>
+      <td>Usar <strong>100% assets gratuitos</strong> até o Vertical Slice provar que as pessoas querem jogar.</td>
+    </tr>
+    <tr>
+      <td><strong>Perder o gás no meio</strong></td>
+      <td>Duas semanas seguidas sem nada novo visível na tela.</td>
+      <td>Reduzir o tamanho das tarefas pela metade e postar 1 vídeo curto de progresso a cada 15 dias.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== PÁGINA 7: CAIXA DE FERRAMENTAS & IA ==================== -->
+<div class="page-break"></div>
+<h2 style="margin-top: 6px;"><span class="sec-tag">06.</span> Caixa de Ferramentas Gratuita &amp; Uso Inteligente de IA</h2>
+
+<h3 style="margin-top: 8px;">Recursos Gratuitos (liberados inclusive para jogo comercial na Steam)</h3>
+<table style="margin: 6px 0 8px 0; font-size: 8.7pt;">
+  <thead>
+    <tr>
+      <th style="width: 22%; padding: 5px 8px;">Categoria</th>
+      <th style="width: 26%; padding: 5px 8px;">Ferramenta / Site</th>
+      <th style="width: 52%; padding: 5px 8px;">Para que usar no Sweep the Sea</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 5px 8px;"><strong>Engine &amp; Git</strong></td>
+      <td style="padding: 5px 8px;"><code>godotengine.org</code><br><code>desktop.github.com</code></td>
+      <td style="padding: 5px 8px;">Godot 4 (Standard) para desenvolver o jogo; GitHub Desktop para sincronizar entre vocês dois sem decorar comandos.</td>
+    </tr>
+    <tr>
+      <td style="padding: 5px 8px;"><strong>Modelos 3D Low-Poly</strong></td>
+      <td style="padding: 5px 8px;"><code>kenney.nl/assets</code> · <code>quaternius.com</code> · <code>poly.pizza</code></td>
+      <td style="padding: 5px 8px;">Pacotes inteiros gratuitos (CC0 — sem royalties) de barcos, pedras, peixes, corais, caixas, sucata e peças industriais.</td>
+    </tr>
+    <tr>
+      <td style="padding: 5px 8px;"><strong>Modelagem 3D</strong></td>
+      <td style="padding: 5px 8px;"><code>blender.org</code></td>
+      <td style="padding: 5px 8px;">Gratuito e ótimo para adaptar cores, juntar peças de assets gratuitos ou modelar o robô protagonista em estilo low-poly.</td>
+    </tr>
+    <tr>
+      <td style="padding: 5px 8px;"><strong>Áudio &amp; Trilha</strong></td>
+      <td style="padding: 5px 8px;"><code>freesound.org</code> · <code>pixabay.com</code> · <code>kenney.nl</code></td>
+      <td style="padding: 5px 8px;">Sons de bolhas, água abafada, metal, coleta e músicas ambiente (sempre conferir filtro de licença <strong>CC0 / Royalty-Free</strong>).</td>
+    </tr>
+    <tr>
+      <td style="padding: 5px 8px;"><strong>Gestão &amp; Call</strong></td>
+      <td style="padding: 5px 8px;"><strong>Trello</strong> / <strong>Notion</strong> · <strong>Discord</strong></td>
+      <td style="padding: 5px 8px;">Quadro de tarefas da semana + compartilhamento de tela para as calls de integração e review cruzado.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 style="margin-top: 8px;">Como usar a IA como "3º integrante" (e realmente aprender lógica)</h3>
+<div class="callout callout-blue" style="padding: 8px 12px; margin: 6px 0 8px 0;">
+  <div class="callout-title">4 Hábitos para programar com IA sem virar refém de copiar e colar</div>
+  <ul class="compact" style="margin-bottom: 0;">
+    <li><strong>Peça 1 mecânica pequena por vez:</strong> Em vez de <em>"faça o jogo todo"</em>, peça <em>"escreva um script GDScript para Godot 4 que move um CharacterBody3D com WASD, Espaço e Ctrl usando lerp"</em>.</li>
+    <li><strong>Sempre peça a explicação linha por linha:</strong> Antes de colar qualquer código, leiam os comentários e entendam cada variável (essencial para o review cruzado de domingo).</li>
+    <li><strong>Cole o erro inteiro + árvore de nós:</strong> Quando der erro na Godot, copie o texto exato do painel <em>Debugger / Output</em> e informe os nomes dos nós da cena.</li>
+    <li><strong>Sempre diga "Godot 4":</strong> A sintaxe da Godot 3 difere da 4 (ex.: <code>move_and_slide()</code> mudou). Sempre especifique <strong>Godot 4 / GDScript</strong> nos prompts.</li>
+  </ul>
+</div>
+
+<h3 style="margin-top: 8px;">Checklist de Abertura — Para fazer hoje mesmo</h3>
+<div class="module-box" style="margin: 5px 0 8px 0;">
+  <div class="module-header" style="padding: 7px 12px;">
+    <span class="m-title" style="font-size: 10pt;">Primeira Call da Dupla (45 minutos)</span>
+    <span class="m-meta">Pontapé Inicial</span>
+  </div>
+  <div class="module-body" style="padding: 8px 12px;">
+    <ul class="checklist" style="margin: 2px 0;">
+      <li>Combinar os <strong>dois horários fixos da semana</strong> (ex.: quarta 30 min + sábado 3h).</li>
+      <li>Definir quem pega o <strong>Bloco A (Robô e Nado)</strong> e quem pega o <strong>Bloco B (Lixo e Placar)</strong> na Semana 1.</li>
+      <li>Baixar <strong>Godot 4 Standard</strong> e <strong>GitHub Desktop</strong> nos dois PCs.</li>
+      <li>Criar o repositório <code>sweep-the-sea</code>, convidar o parceiro e fazer o teste de <em>Push/Pull</em>.</li>
+      <li>Criar o quadro no Trello/Notion e passar os itens da <strong>Semana 1</strong> para a coluna "Para Fazer".</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer-note">
+  <strong>Próximo passo quando terminarem o Módulo 1:</strong> Voltem no chat com a Godot 4 instalada e o repositório criado — já montamos juntos a árvore exata de nós e os códigos comentados de <code>robot_controller.gd</code>, <code>trash_item.gd</code> e <code>hud.gd</code> para vocês testarem no mesmo dia!
+</div>
+
+</body>
+</html>

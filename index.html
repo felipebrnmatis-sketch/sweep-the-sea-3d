@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweep the Sea — Protótipo 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <!-- Crosshair & Target Prompt -->
+  <div id="crosshair" class="crosshair hidden">
+    <div class="ch-dot"></div>
+    <div class="ch-ring"></div>
+  </div>
+  <div id="target-hint" class="target-hint hidden"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top-left">
+      <div class="hud-card">
+        <div class="hud-row">
+          <span id="layer-badge" class="badge-tag">LVL 1 • 0m</span>
+          <span id="layer-name" class="hud-title">SUPERFÍCIE (F.U.D.E.U.)</span>
+        </div>
+        <div class="progress-track">
+          <div id="layer-fill" class="progress-fill"></div>
+        </div>
+        <div class="hud-subrow">
+          <span id="layer-pct">Camada: 0% limpa (70% abre o CANO)</span>
+          <span id="ocean-total">Oceano: 0%</span>
+        </div>
+      </div>
+
+      <!-- Quick Layer Depth Meter along the CANO -->
+      <div class="depth-nav" id="depth-nav"></div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="stat-box credits">
+        <span>BIO-CRÉDITOS</span>
+        <strong id="money-val">⚡ 0</strong>
+      </div>
+      <div class="stat-box drones">
+        <span>ROBÔS</span>
+        <strong id="drones-val">0</strong>
+      </div>
+      <div class="stat-box lore">
+        <span>LOGS</span>
+        <strong id="lore-val">0/5</strong>
+      </div>
+      <button id="btn-shop" class="hud-btn">🛠️ Terminal [E]</button>
+      <button id="btn-lore" class="hud-btn">📼 Lore [L]</button>
+      <button id="btn-sound" class="hud-btn icon" title="Som">🔊</button>
+    </div>
+
+    <!-- Narrator / Achievement Toasts -->
+    <div id="narrator-box" class="narrator-box hidden"></div>
+    <div id="toast-feed" class="toast-feed"></div>
+
+    <!-- Tool Hotbar -->
+    <div class="hotbar-wrap">
+      <div id="hotbar" class="hotbar"></div>
+      <div class="controls-bar">
+        <span><kbd>WASD</kbd> Nadar</span>
+        <span><kbd>Espaço</kbd> Subir</span>
+        <span><kbd>Shift</kbd> Descer</span>
+        <span><kbd>Clique</kbd> Limpar / Sugar</span>
+        <span><kbd>1-5</kbd> Ferramentas</span>
+        <span><kbd>E</kbd> Terminal ZELADOR</span>
+        <span><kbd>L</kbd> Diário de Lore</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Overlay -->
+  <div id="overlay-start" class="overlay">
+    <div class="start-card">
+      <div class="eyebrow">PROJETO ZELADOR • PROTÓTIPO JOGÁVEL 3D</div>
+      <h1>SWEEP <span>THE SEA</span></h1>
+      <p>
+        Após o colapso do fungo <strong>SF-D</strong> da <strong>FIASC-O</strong> e a evacuação da <strong>F.U.D.E.U.</strong> para a estação <strong>DOROTIS (FDS)</strong>, um único console permanece ativo na plataforma.
+        Assuma a câmera do drone <strong>ZELADOR</strong>, desça pelo <strong>CANO central</strong> através das 5 camadas subaquáticas, limpe o óleo e o lixo, instale robôs autônomos e traga o oceano de volta à vida.
+      </p>
+      <div class="feature-pills">
+        <span>🤿 1ª Pessoa Subaquática 3D</span>
+        <span>🛢️ 5 Camadas Alinhadas ao CANO</span>
+        <span>🤖 Automação &amp; Robôs 3D</span>
+        <span>📼 Lore Opcional + Conquista</span>
+      </div>
+      <button id="btn-enter" class="primary-btn">▶ INICIAR DRONE ZELADOR</button>
+      <div class="start-hint">Limpe 70% de cada camada para romper o selo de erosão ao redor do CANO e descer mais fundo!</div>
+    </div>
+  </div>
+
+  <!-- Terminal ZELADOR (Upgrades & Automation) -->
+  <div id="overlay-shop" class="overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">CONSOLE DA PLATAFORMA F.U.D.E.U.</div>
+          <h2>Terminal de Operações ZELADOR</h2>
+        </div>
+        <div class="modal-header-right">
+          <div class="cash-pill">Bio-Créditos: <strong id="shop-money">⚡ 0</strong></div>
+          <button id="btn-close-shop" class="primary-btn small">▶ Voltar ao Oceano [E]</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tools">🌀 Ferramentas (1-5)</button>
+        <button class="tab-btn" data-tab="drones">🤖 Robôs &amp; Bombas 3D</button>
+        <button class="tab-btn" data-tab="upgrades">⚙️ Melhorias do Drone</button>
+      </div>
+
+      <div id="shop-grid" class="shop-grid"></div>
+    </div>
+  </div>
+
+  <!-- Optional Lore Journal Modal -->
+  <div id="overlay-lore" class="overlay hidden">
+    <div class="modal-box lore-box">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">HISTÓRIA OPCIONAL • CONQUISTA STEAM</div>
+          <h2>Diário de Memórias — Arquivos ZELADOR</h2>
+        </div>
+        <div class="modal-header-right">
+          <button id="btn-close-lore" class="primary-btn small">▶ Fechar [L]</button>
+        </div>
+      </div>
+      <div id="lore-list" class="lore-list"></div>
+    </div>
+  </div>
+
+  <!-- Victory Modal (Abyss Cleared) -->
+  <div id="overlay-victory" class="overlay hidden">
+    <div class="start-card">
+      <div class="eyebrow gold">🏆 OCEANO RESTAURADO!</div>
+      <h1>O MAR VOLTOU A <span>RESPIRAR</span></h1>
+      <p id="victory-text">
+        Você rompeu o núcleo de óleo no Abismo e reativou a circulação marinha ao redor da F.U.D.E.U.!
+        Na sala de controle da superfície, atrás do visor molhado do console ZELADOR, um pequeno peixe-palhaço chamado <strong>Pipoca</strong> dá uma volta triunfal no seu aquário-traje.
+      </p>
+      <button id="btn-continue" class="primary-btn">▶ Continuar Explorando o Oceano</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
